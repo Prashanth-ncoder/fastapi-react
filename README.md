@@ -20,6 +20,8 @@ Check out the [tutorial](https://testdriven.io/blog/fastapi-react/).
 
     Navigate to [http://localhost:8000](http://localhost:8000)
 
+    Liveness check: `GET /health` returns `{"status": "ok", "todos": <count>}`.
+
 1. Run the client-side React app in a different terminal window:
 
     ```sh
