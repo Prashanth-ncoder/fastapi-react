@@ -1,17 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app import storage
 
-todos = [
-    {
-        "id": "1",
-        "item": "Read a book."
-    },
-    {
-        "id": "2",
-        "item": "Cycle around town."
-    }
-]
+
+todos = storage.load_todos()
 
 app = FastAPI()
 
@@ -43,6 +36,7 @@ async def get_todos() -> dict:
 @app.post("/todo", tags=["todos"])
 async def add_todo(todo: dict) -> dict:
     todos.append(todo)
+    storage.save_todos(todos)
     return {
         "data": { "Todo added." }
     }
@@ -53,6 +47,7 @@ async def update_todo(id: int, body: dict) -> dict:
     for todo in todos:
         if int(todo["id"]) == id:
             todo["item"] = body["item"]
+            storage.save_todos(todos)
             return {
                 "data": f"Todo with id {id} has been updated."
             }
@@ -67,6 +62,7 @@ async def delete_todo(id: int) -> dict:
     for todo in todos:
         if int(todo["id"]) == id:
             todos.remove(todo)
+            storage.save_todos(todos)
             return {
                 "data": f"Todo with id {id} has been removed."
             }
