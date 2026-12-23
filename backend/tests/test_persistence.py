@@ -17,7 +17,7 @@ def todos_file(tmp_path, monkeypatch):
 
 
 def load_app():
-    import app.api as api
+    from app import api
     return importlib.reload(api)
 
 
