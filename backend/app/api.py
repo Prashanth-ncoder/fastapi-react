@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -36,8 +36,11 @@ async def read_root() -> dict:
 
 
 @app.get("/todo", tags=["todos"])
-async def get_todos() -> dict:
-    return { "data": todos }
+async def get_todos(q: str | None = Query(default=None, max_length=100)) -> dict:
+    term = (q or "").strip().lower()
+    if not term:
+        return { "data": todos }
+    return { "data": [t for t in todos if term in t["item"].lower()] }
 
 
 @app.post("/todo", tags=["todos"])
