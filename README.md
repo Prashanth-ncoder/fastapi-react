@@ -29,3 +29,16 @@ Check out the [tutorial](https://testdriven.io/blog/fastapi-react/).
     ```
 
     Navigate to [http://localhost:5173](http://localhost:5173)
+
+## Run with Docker
+
+Build and run the backend in a container (from the repository root):
+
+```sh
+$ docker build -t fastapi-react-backend ./backend
+$ docker run -p 8000:8000 fastapi-react-backend
+```
+
+Navigate to [http://localhost:8000](http://localhost:8000)
+
+The image installs `fastapi` and `uvicorn` directly (the repository has no `requirements.txt`), starts the server with `uvicorn` on `0.0.0.0:8000` and runs as a non-root user.
