@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -38,6 +38,15 @@ async def read_root() -> dict:
 @app.get("/todo", tags=["todos"])
 async def get_todos() -> dict:
     return { "data": todos }
+
+
+@app.get("/todo/{id}", tags=["todos"])
+async def get_todo(id: int) -> dict:
+    for todo in todos:
+        if int(todo["id"]) == id:
+            return { "data": todo }
+
+    raise HTTPException(status_code=404, detail=f"Todo with id {id} not found")
 
 
 @app.post("/todo", tags=["todos"])
