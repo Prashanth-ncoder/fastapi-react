@@ -35,6 +35,11 @@ async def read_root() -> dict:
     return {"message": "Welcome to your todo list."}
 
 
+@app.get("/health", tags=["root"])
+async def health() -> dict:
+    return {"status": "ok", "todos": len(todos)}
+
+
 @app.get("/todo", tags=["todos"])
 async def get_todos() -> dict:
     return { "data": todos }
