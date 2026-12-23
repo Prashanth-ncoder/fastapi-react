@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -57,9 +57,7 @@ async def update_todo(id: int, body: dict) -> dict:
                 "data": f"Todo with id {id} has been updated."
             }
 
-    return {
-        "data": f"Todo with id {id} not found."
-    }
+    raise HTTPException(status_code=404, detail=f"Todo with id {id} not found.")
 
 
 @app.delete("/todo/{id}", tags=["todos"])
@@ -71,6 +69,4 @@ async def delete_todo(id: int) -> dict:
                 "data": f"Todo with id {id} has been removed."
             }
 
-    return {
-        "data": f"Todo with id {id} not found."
-    }
+    raise HTTPException(status_code=404, detail=f"Todo with id {id} not found.")
